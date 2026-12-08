@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "EcoPack — toza polietilen paketlar ishlab chiqaruvchi",
-    "description": "EcoPack: sertifikatlangan granuladan aralashmasiz polietilen paketlar. Logotipingiz bilan restoran, ofis va ulgurji xaridorlar uchun. Narx so'rang."
+    "description": "EcoPack: tekshirilgan granuladan aralashmasiz polietilen paketlar. Logotipingiz bilan restoran, ofis va ulgurji xaridorlar uchun. Narx so'rang."
   },
   "nav": {
     "label": "Asosiy menyu",
@@ -19,5 +19,87 @@
     "subtitle": "Pastga scroll qiling: granula zavodda paketga aylanadi, unga logongiz bosiladi va sizga yetkazib beriladi.",
     "cta": "Narx so'rash",
     "secondary": "Jarayonni ko'rish"
+  },
+  "chapters": {
+    "intro": {
+      "label": "Logistika",
+      "title": "Granula zavodga yetib keladi",
+      "body": "Har bir partiya o'z seriya raqami bilan keladi. Hikoya shu yerdan boshlanadi."
+    },
+    "quality": {
+      "label": "Sifat nazorati",
+      "title": "Har bir seriya tekshiriladi",
+      "body": "Ishlab chiqarishdan oldin granula tozaligi va seriya ma'lumotlari tekshiriladi. Aralashma tushgan partiya ishlab chiqarishga o'tmaydi."
+    },
+    "production": {
+      "label": "Ishlab chiqarish",
+      "title": "Granula eriydi va shaffof plyonkaga aylanadi",
+      "body": "Eritilgan granuladan bir tekis, shaffof plyonka cho'ziladi va rulonga o'raladi."
+    },
+    "cutting": {
+      "label": "Kesish",
+      "title": "Plyonka paketga aylanadi",
+      "body": "Plyonka kerakli o'lchamda kesiladi va payvandlanadi: paket shakli va tutqichlari hosil bo'ladi."
+    },
+    "logo": {
+      "label": "Brendlash",
+      "title": "Paketga sizning logongiz tushadi",
+      "body": "Restoran, ofis yoki do'kon: paket mijozlaringiz qo'lida sizning brendingizni ko'rsatadi."
+    },
+    "products": {
+      "label": "Mahsulotlar",
+      "title": "Kim uchun qaysi paket",
+      "body": "Har bir mijoz turi uchun o'lcham, qalinlik va minimal buyurtma alohida."
+    },
+    "eco": {
+      "label": "Ekologiya",
+      "title": "Toza material — qayta ishlashga yaroqli",
+      "body": "Paketlarimiz bir turdagi, aralashmasiz polietilendan tayyorlanadi. Shuning uchun ishlatilgandan keyin ularni qayta ishlash mumkin.",
+      "points": {
+        "clean": "Toza xomashyo, har bir seriya tekshiriladi",
+        "noMix": "Bir turdagi material, aralashmasiz",
+        "recyclable": "Ishlatilgandan keyin qayta ishlashga yaroqli"
+      }
+    },
+    "closing": {
+      "label": "Yetkazib berish",
+      "title": "Tayyor paketlar sizga yo'lda",
+      "body": "Buyurtmangizni ayting — narx va muddatni tez orada yuboramiz."
+    }
+  },
+  "products": {
+    "restaurant": {
+      "name": "Restoranlar uchun",
+      "desc": "Olib ketish va yetkazib berish uchun mustahkam paketlar."
+    },
+    "office": {
+      "name": "Ofislar uchun",
+      "desc": "Hujjat, sovg'a va tadbirlar uchun brendlangan paketlar."
+    },
+    "wholesale": {
+      "name": "Ulgurji xaridorlar uchun",
+      "desc": "Do'kon va bozorlar uchun katta hajmdagi buyurtmalar."
+    },
+    "size": "O'lcham",
+    "thickness": "Qalinlik",
+    "minOrder": "Minimal buyurtma",
+    "micron": "mkm",
+    "pcs": "dona"
+  },
+  "closing": {
+    "statsTitle": "EcoPack raqamlarda",
+    "contactTitle": "Aloqa",
+    "phone": "Telefon",
+    "address": "Manzil",
+    "telegram": "Telegram",
+    "quoteTitle": "Narx so'rash",
+    "stats": {
+      "clients": "Mijozlar",
+      "monthly": "Oyiga paket",
+      "years": "Yil tajriba"
+    }
+  },
+  "footer": {
+    "rights": "Barcha huquqlar himoyalangan."
   }
 }
