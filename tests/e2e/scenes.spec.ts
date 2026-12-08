@@ -23,3 +23,12 @@ test('production and cutting scenes draw something and move', async ({ page }) =
   expect(diffRatio(a.buf, b.buf)).toBeGreaterThan(0.005);
   expect(errors).toEqual([]);
 });
+
+test('logo moment prints a different logo later in the chapter', async ({ page }) => {
+  const errors = await openWith3D(page);
+  const a = await shotAt(page, 0.47);
+  const b = await shotAt(page, 0.57);
+  for (const s of [a, b]) expect(s.darkRatio).toBeGreaterThan(0.01);
+  expect(diffRatio(a.buf, b.buf)).toBeGreaterThan(0.01);
+  expect(errors).toEqual([]);
+});

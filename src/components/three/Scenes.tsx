@@ -1,4 +1,7 @@
 'use client';
+import { Suspense } from 'react';
+import { useTexture } from '@react-three/drei';
+import { site } from '@/config/site';
 import { useStory } from '@/lib/story/store';
 import type { Detail } from '@/lib/perf/tier';
 import { sceneState } from './world';
@@ -6,6 +9,9 @@ import { Intro } from './scenes/Intro';
 import { Quality } from './scenes/Quality';
 import { Extruder } from './scenes/Extruder';
 import { Cutter } from './scenes/Cutter';
+import { Bag } from './scenes/Bag';
+
+for (const url of site.logoSamples) useTexture.preload(url);
 
 export function Scenes({ detail }: { detail: Detail }) {
   const progress = useStory((s) => s.progress);
@@ -16,6 +22,14 @@ export function Scenes({ detail }: { detail: Detail }) {
       <Quality {...s.quality} detail={detail} />
       <Extruder {...s.production} detail={detail} />
       <Cutter {...s.cutting} detail={detail} />
+      <Suspense fallback={null}>
+        <Bag
+          {...s.logo}
+          detail={detail}
+          logos={site.logoSamples}
+          form={s.logo.local > 0 ? 1 : Math.max(0, (s.cutting.local - 0.6) / 0.4)}
+        />
+      </Suspense>
     </>
   );
 }

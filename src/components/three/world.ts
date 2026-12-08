@@ -33,26 +33,34 @@ export const CAMERA_KEYS: Record<ChapterId, { pos: Vec3; look: Vec3 }> = {
   closing: key(SCENE_X.closing, [0, 5, 16], [0, 0.8, 0]),
 };
 
-const centers = CHAPTERS.map((c) => ({ id: c.id, at: (c.start + c.end) / 2 }));
+/** Share of each chapter (at both ends) spent moving; the middle holds the camera still. */
+const EDGE = 0.18;
+const holds = CHAPTERS.map((c) => ({
+  id: c.id,
+  from: c.start + (c.end - c.start) * EDGE,
+  to: c.end - (c.end - c.start) * EDGE,
+}));
 const smooth = (t: number) => t * t * (3 - 2 * t);
 const lerp3 = (a: Vec3, b: Vec3, t: number): Vec3 => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
 
-/** Camera is a pure function of progress, so jumps and fast scrolls can't desync it. */
+/**
+ * Camera is a pure function of progress, so jumps and fast scrolls can't desync it.
+ * It holds on a chapter's key through the chapter's middle and moves across boundaries.
+ */
 export function cameraAt(p: number): { pos: Vec3; look: Vec3 } {
   const v = Number.isNaN(p) ? 0 : p;
-  if (v <= centers[0].at) return CAMERA_KEYS[centers[0].id];
-  for (let i = 0; i < centers.length - 1; i++) {
-    const a = centers[i];
-    const b = centers[i + 1];
-    if (v === a.at) return CAMERA_KEYS[a.id];
-    if (v < b.at) {
-      const t = smooth((v - a.at) / (b.at - a.at));
-      const ka = CAMERA_KEYS[a.id];
-      const kb = CAMERA_KEYS[b.id];
+  for (let i = 0; i < holds.length; i++) {
+    const a = holds[i];
+    if (v <= a.to) {
+      if (i === 0 || v >= a.from) return CAMERA_KEYS[a.id];
+      const prev = holds[i - 1];
+      const t = smooth((v - prev.to) / (a.from - prev.to));
+      const ka = CAMERA_KEYS[prev.id];
+      const kb = CAMERA_KEYS[a.id];
       return { pos: lerp3(ka.pos, kb.pos, t), look: lerp3(ka.look, kb.look, t) };
     }
   }
-  return CAMERA_KEYS[centers[centers.length - 1].id];
+  return CAMERA_KEYS[holds[holds.length - 1].id];
 }
 
 export function sceneState(p: number): Record<ChapterId, { local: number; active: boolean }> {

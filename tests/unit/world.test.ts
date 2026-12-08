@@ -21,6 +21,12 @@ describe('cameraAt', () => {
     expect(x).toBeGreaterThan(CAMERA_KEYS.logo.pos[0]);
     expect(x).toBeLessThan(CAMERA_KEYS.products.pos[0]);
   });
+  it('holds still on the chapter key through the middle of each chapter', () => {
+    for (const c of CHAPTERS) {
+      const len = c.end - c.start;
+      for (const f of [0.2, 0.5, 0.8]) expect(cameraAt(c.start + f * len)).toEqual(CAMERA_KEYS[c.id]);
+    }
+  });
   it('depends only on progress (same input, same output)', () => {
     expect(cameraAt(0.37)).toEqual(cameraAt(0.37));
   });
