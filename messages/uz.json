@@ -101,5 +101,35 @@
   },
   "footer": {
     "rights": "Barcha huquqlar himoyalangan."
+  },
+  "quote": {
+    "intro": "Ma'lumotlarni qoldiring — menejerimiz siz bilan bog'lanadi.",
+    "name": "Ismingiz",
+    "phone": "Telefon",
+    "phonePlaceholder": "+998 __ ___ __ __",
+    "type": "Kompaniya turi",
+    "types": {
+      "restaurant": "Restoran",
+      "office": "Ofis",
+      "wholesale": "Ulgurji xaridor",
+      "other": "Boshqa"
+    },
+    "volume": "Taxminiy hajm",
+    "volumePlaceholder": "Masalan, oyiga 10 000 dona",
+    "comment": "Izoh",
+    "optional": "ixtiyoriy",
+    "submit": "Narx so'rash",
+    "sending": "Yuborilmoqda…",
+    "success": "Rahmat! So'rovingiz qabul qilindi. Tez orada siz bilan bog'lanamiz.",
+    "errorDelivery": "So'rovni yuborib bo'lmadi. Iltimos, qo'ng'iroq qiling: <tel>{phone}</tel>",
+    "errorDeliveryNoPhone": "So'rovni yuborib bo'lmadi. Iltimos, birozdan keyin qayta urinib ko'ring.",
+    "errorRate": "Juda ko'p urinish. Bir daqiqadan keyin qayta urinib ko'ring.",
+    "errorInvalid": "Iltimos, belgilangan maydonlarni tekshiring.",
+    "fieldErrors": {
+      "name": "Ismingizni kiriting",
+      "phone": "Telefon raqami noto'g'ri. Masalan: +998 90 123 45 67",
+      "customerType": "Kompaniya turini tanlang"
+    },
+    "honeypot": "Bu maydonni bo'sh qoldiring"
   }
 }

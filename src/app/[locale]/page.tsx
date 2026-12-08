@@ -7,6 +7,7 @@ import { ProductCards } from '@/components/story/ProductCards';
 import { EcoBlock } from '@/components/story/EcoBlock';
 import { ClosingBlock } from '@/components/story/ClosingBlock';
 import { site } from '@/config/site';
+import { QuoteForm } from '@/components/quote/QuoteForm';
 import styles from '@/components/story/story.module.css';
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
@@ -30,7 +31,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         </ChapterText>
         <section id="closing" data-chapter="closing" className={styles.chapter} style={{ minHeight: '135vh' }} aria-labelledby="closing-title">
           <div className="wrap">
-            <ClosingBlock stats={site.stats} phone={site.phone} address={site.address} telegram={site.telegram} />
+            <ClosingBlock stats={site.stats} phone={site.phone} address={site.address} telegram={site.telegram} form={<QuoteForm phone={site.phone} />} />
           </div>
         </section>
       </main>
