@@ -26,7 +26,7 @@ export const CAMERA_KEYS: Record<ChapterId, { pos: Vec3; look: Vec3 }> = {
   intro: key(SCENE_X.intro, [1.5, 5, 16], [1.5, 0.6, 0]),
   quality: key(SCENE_X.quality, [0, 3.8, 11.5], [0, 1.5, 0]),
   production: key(SCENE_X.production, [0, 4, 11], [0, 1.4, 0]),
-  cutting: key(SCENE_X.cutting, [-1, 3.5, 10], [-1, 1.4, 0]),
+  cutting: key(SCENE_X.cutting, [-4.5, 4.4, 8.5], [-0.6, 1.1, 0]),
   logo: key(SCENE_X.logo, [-6, 2.2, 6.5], [-6, 1.8, 0]),
   products: key(SCENE_X.products, [0, 3.2, 10], [0, 1.3, 0]),
   eco: key(SCENE_X.eco, [0, 3, 9], [0, 1.6, 0]),

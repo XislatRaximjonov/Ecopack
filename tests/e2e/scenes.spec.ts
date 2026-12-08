@@ -13,3 +13,13 @@ test('intro and quality scenes draw something and move', async ({ page }) => {
   expect(c.accentRatio).toBeGreaterThan(0.002);
   expect(errors).toEqual([]);
 });
+
+test('production and cutting scenes draw something and move', async ({ page }) => {
+  const errors = await openWith3D(page);
+  const a = await shotAt(page, 0.24);
+  const b = await shotAt(page, 0.32);
+  const c = await shotAt(page, 0.4);
+  for (const s of [a, b, c]) expect(s.darkRatio).toBeGreaterThan(0.01);
+  expect(diffRatio(a.buf, b.buf)).toBeGreaterThan(0.005);
+  expect(errors).toEqual([]);
+});
