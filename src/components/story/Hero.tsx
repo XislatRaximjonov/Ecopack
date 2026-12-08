@@ -1,9 +1,12 @@
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { StaticIllustration } from '@/components/static/StaticStory';
+import { ChapterMedia } from './ChapterMedia';
+import type { MediaItem } from '@/config/site';
 import styles from './story.module.css';
 
-export function Hero() {
+export function Hero({ media }: { media?: MediaItem }) {
   const t = useTranslations('hero');
+  const locale = useLocale() as 'uz' | 'ru';
   const c = useTranslations('chapters.intro');
   return (
     <section id="intro" data-chapter="intro" aria-labelledby="hero-title">
@@ -17,12 +20,18 @@ export function Hero() {
             <a href="#quality" className={`btn ${styles.btnGhost}`}>{t('secondary')} ↓</a>
           </div>
         </div>
-        <div className={styles.heroArt}>
-          <StaticIllustration chapter="intro" />
-        </div>
         <p className={styles.heroCaption}>
           <strong>{c('label')}:</strong> {c('title')}
         </p>
+        {media ? (
+          <div className={styles.heroMedia}>
+            <ChapterMedia chapter="intro" media={media} locale={locale} />
+          </div>
+        ) : (
+          <div className={styles.heroArt}>
+            <StaticIllustration chapter="intro" />
+          </div>
+        )}
       </div>
     </section>
   );

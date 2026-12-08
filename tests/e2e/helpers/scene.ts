@@ -2,7 +2,7 @@ import type { Page } from '@playwright/test';
 import { PNG } from 'pngjs';
 
 declare global {
-  interface Window { __story?: { getState(): { progress: number; setProgress(p: number): void } } }
+  interface Window { __story?: { getState(): { progress: number; view: number; setProgress(p: number): void } } }
 }
 
 export async function openWith3D(page: Page, path = '/uz') {
@@ -19,10 +19,12 @@ export async function openWith3D(page: Page, path = '/uz') {
 }
 
 /** Sets story progress directly and returns stats about the centre of the canvas. */
-export async function shotAt(page: Page, p: number) {
+export async function shotAt(page: Page, p: number, clip = { x: 340, y: 200, width: 600, height: 400 }) {
   await page.evaluate((v) => window.__story!.getState().setProgress(v), p);
-  await page.waitForTimeout(600);
-  const buf = await page.screenshot({ clip: { x: 340, y: 200, width: 600, height: 400 } });
+  // The 3D eases toward the scroll target; wait until it has arrived, then for a render.
+  await page.waitForFunction((v) => window.__story!.getState().view === v, p);
+  await page.waitForTimeout(400);
+  const buf = await page.screenshot({ clip });
   const png = PNG.sync.read(buf);
   let dark = 0;
   let accent = 0;

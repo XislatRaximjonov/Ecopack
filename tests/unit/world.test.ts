@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { CAMERA_KEYS, SCENE_X, cameraAt, distanceScale, sceneState } from '@/components/three/world';
+import { CAMERA_KEYS, SCENE_X, cameraAt, distanceScale, frameShift, lensShift, sceneState } from '@/components/three/world';
 import { CHAPTERS } from '@/lib/story/chapters';
 
 const center = (id: string) => {
@@ -58,5 +58,55 @@ describe('distanceScale', () => {
       expect(distanceScale(a) * a).toBeGreaterThanOrEqual(0.8 * 1.6 - 1e-9);
       expect(distanceScale(a)).toBeLessThanOrEqual(3);
     }
+  });
+});
+
+describe('framing distance', () => {
+  it('keeps every chapter camera at least 9 units from what it looks at (wide shots, not close-ups)', () => {
+    for (const c of CHAPTERS) {
+      const { pos, look } = CAMERA_KEYS[c.id];
+      const d = Math.hypot(pos[0] - look[0], pos[1] - look[1], pos[2] - look[2]);
+      expect(d, c.id).toBeGreaterThanOrEqual(9);
+    }
+  });
+});
+
+describe('lensShift', () => {
+  it('pushes the picture down at the very top, under the hero text', () => {
+    expect(lensShift(0)).toBeGreaterThanOrEqual(0.3);
+  });
+  it('fades out by the end of the intro and stays 0 after', () => {
+    const introEnd = CHAPTERS.find((c) => c.id === 'intro')!.end;
+    expect(lensShift(introEnd)).toBe(0);
+    expect(lensShift(0.5)).toBe(0);
+    expect(lensShift(1)).toBe(0);
+  });
+  it('never increases as the story moves on', () => {
+    for (let p = 0; p < 0.12; p += 0.005) expect(lensShift(p + 0.005)).toBeLessThanOrEqual(lensShift(p));
+  });
+});
+
+describe('frameShift', () => {
+  const mid = (id: string) => center(id);
+  it('on wide screens moves the picture right, away from the text card on the left', () => {
+    for (const id of ['quality', 'production', 'cutting', 'logo', 'eco']) expect(frameShift(mid(id), 1.6).x, id).toBeGreaterThan(0.1);
+  });
+  it('on wide screens moves products down, below the product cards', () => {
+    expect(frameShift(mid('products'), 1.6).y).toBeGreaterThan(0.1);
+  });
+  it('on phones moves the picture up, away from the card at the bottom', () => {
+    for (const id of ['quality', 'production', 'cutting', 'logo', 'eco']) {
+      const s = frameShift(mid(id), 0.46);
+      expect(s.y, id).toBeLessThan(-0.1);
+      expect(s.x, id).toBe(0);
+    }
+  });
+  it('keeps the hero shift at the very top', () => {
+    expect(frameShift(0, 1.6).y).toBeCloseTo(lensShift(0));
+  });
+  it('blends between chapters instead of jumping', () => {
+    const a = frameShift(0.44, 1.6).x;
+    const b = frameShift(0.45, 1.6).x;
+    expect(Math.abs(a - b)).toBeLessThan(0.05);
   });
 });

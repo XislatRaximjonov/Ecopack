@@ -3,7 +3,7 @@ import { useEffect, useRef } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { usePerf } from '@/lib/perf/usePerf';
 import { TIER_SETTINGS } from '@/lib/perf/tier';
-import { CameraRig, ScaledFog } from './CameraRig';
+import { CameraRig, ScaledFog, Sun } from './CameraRig';
 import { FpsWatch } from './FpsWatch';
 import { Ground } from './Ground';
 import { Scenes } from './Scenes';
@@ -42,16 +42,7 @@ export default function Experience() {
       >
         <ScaledFog />
         <hemisphereLight args={['#ffffff', '#d7ecea', 2.2]} />
-        <directionalLight
-          position={[20, 18, 12]}
-          intensity={1.1}
-          castShadow={settings.shadows}
-          shadow-mapSize={[1024, 1024]}
-          shadow-camera-left={-30}
-          shadow-camera-right={30}
-          shadow-camera-top={20}
-          shadow-camera-bottom={-20}
-        />
+        <Sun shadows={settings.shadows} />
         <CameraRig />
         <Ground shadows={settings.shadows} />
         <Scenes detail={settings.detail} />
