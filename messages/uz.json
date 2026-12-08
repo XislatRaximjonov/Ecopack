@@ -1,0 +1,154 @@
+{
+  "meta": {
+    "title": "EcoPack — toza polietilen paketlar ishlab chiqaruvchi",
+    "description": "EcoPack: tekshirilgan granuladan aralashmasiz polietilen paketlar. Logotipingiz bilan restoran, ofis va ulgurji xaridorlar uchun. Narx so'rang."
+  },
+  "nav": {
+    "label": "Asosiy menyu",
+    "process": "Jarayon",
+    "products": "Mahsulotlar",
+    "eco": "Ekologiya",
+    "contact": "Aloqa",
+    "quote": "Narx so'rash",
+    "language": "Tilni tanlash",
+    "logoAlt": "EcoPack bosh sahifa"
+  },
+  "hero": {
+    "eyebrow": "Toza xomashyo · Qayta ishlanadigan material",
+    "title": "Granuladan paketgacha — har bir bosqich ko'z oldingizda",
+    "subtitle": "Pastga scroll qiling: granula zavodda paketga aylanadi, unga logongiz bosiladi va sizga yetkazib beriladi.",
+    "cta": "Narx so'rash",
+    "secondary": "Jarayonni ko'rish"
+  },
+  "chapters": {
+    "intro": {
+      "label": "Logistika",
+      "title": "Granula zavodga yetib keladi",
+      "body": "Har bir partiya o'z seriya raqami bilan keladi. Hikoya shu yerdan boshlanadi."
+    },
+    "quality": {
+      "label": "Sifat nazorati",
+      "title": "Har bir seriya tekshiriladi",
+      "body": "Ishlab chiqarishdan oldin granula tozaligi va seriya ma'lumotlari tekshiriladi. Aralashma tushgan partiya ishlab chiqarishga o'tmaydi."
+    },
+    "production": {
+      "label": "Ishlab chiqarish",
+      "title": "Granula eriydi va shaffof plyonkaga aylanadi",
+      "body": "Eritilgan granuladan bir tekis, shaffof plyonka cho'ziladi va rulonga o'raladi."
+    },
+    "cutting": {
+      "label": "Kesish",
+      "title": "Plyonka paketga aylanadi",
+      "body": "Plyonka kerakli o'lchamda kesiladi va payvandlanadi: paket shakli va tutqichlari hosil bo'ladi."
+    },
+    "logo": {
+      "label": "Brendlash",
+      "title": "Paketga sizning logongiz tushadi",
+      "body": "Restoran, ofis yoki do'kon: paket mijozlaringiz qo'lida sizning brendingizni ko'rsatadi."
+    },
+    "products": {
+      "label": "Mahsulotlar",
+      "title": "Kim uchun qaysi paket",
+      "body": "Har bir mijoz turi uchun o'lcham, qalinlik va minimal buyurtma alohida."
+    },
+    "eco": {
+      "label": "Ekologiya",
+      "title": "Toza material — qayta ishlashga yaroqli",
+      "body": "Paketlarimiz bir turdagi, aralashmasiz polietilendan tayyorlanadi. Shuning uchun ishlatilgandan keyin ularni qayta ishlash mumkin.",
+      "points": {
+        "clean": "Toza xomashyo, har bir seriya tekshiriladi",
+        "noMix": "Bir turdagi material, aralashmasiz",
+        "recyclable": "Ishlatilgandan keyin qayta ishlashga yaroqli"
+      }
+    },
+    "closing": {
+      "label": "Yetkazib berish",
+      "title": "Tayyor paketlar sizga yo'lda",
+      "body": "Buyurtmangizni ayting — narx va muddatni tez orada yuboramiz."
+    }
+  },
+  "products": {
+    "restaurant": {
+      "name": "Restoranlar uchun",
+      "desc": "Olib ketish va yetkazib berish uchun mustahkam paketlar."
+    },
+    "office": {
+      "name": "Ofislar uchun",
+      "desc": "Hujjat, sovg'a va tadbirlar uchun brendlangan paketlar."
+    },
+    "wholesale": {
+      "name": "Ulgurji xaridorlar uchun",
+      "desc": "Do'kon va bozorlar uchun katta hajmdagi buyurtmalar."
+    },
+    "size": "O'lcham",
+    "thickness": "Qalinlik",
+    "minOrder": "Minimal buyurtma",
+    "micron": "mkm",
+    "pcs": "dona"
+  },
+  "closing": {
+    "statsTitle": "EcoPack raqamlarda",
+    "contactTitle": "Aloqa",
+    "phone": "Telefon",
+    "address": "Manzil",
+    "telegram": "Telegram",
+    "quoteTitle": "Narx so'rash",
+    "stats": {
+      "clients": "Mijozlar",
+      "monthly": "Oyiga paket",
+      "years": "Yil tajriba"
+    }
+  },
+  "footer": {
+    "rights": "Barcha huquqlar himoyalangan."
+  },
+  "quote": {
+    "intro": "Ma'lumotlarni qoldiring — menejerimiz siz bilan bog'lanadi.",
+    "name": "Ismingiz",
+    "phone": "Telefon",
+    "phonePlaceholder": "+998 __ ___ __ __",
+    "type": "Kompaniya turi",
+    "types": {
+      "restaurant": "Restoran",
+      "office": "Ofis",
+      "wholesale": "Ulgurji xaridor",
+      "other": "Boshqa"
+    },
+    "volume": "Taxminiy hajm",
+    "volumePlaceholder": "Masalan, oyiga 10 000 dona",
+    "comment": "Izoh",
+    "optional": "ixtiyoriy",
+    "submit": "Narx so'rash",
+    "sending": "Yuborilmoqda…",
+    "success": "Rahmat! So'rovingiz qabul qilindi. Tez orada siz bilan bog'lanamiz.",
+    "errorDelivery": "So'rovni yuborib bo'lmadi. Iltimos, qo'ng'iroq qiling: <tel>{phone}</tel>",
+    "errorDeliveryNoPhone": "So'rovni yuborib bo'lmadi. Iltimos, birozdan keyin qayta urinib ko'ring.",
+    "errorRate": "Juda ko'p urinish. Bir daqiqadan keyin qayta urinib ko'ring.",
+    "errorInvalid": "Iltimos, belgilangan maydonlarni tekshiring.",
+    "fieldErrors": {
+      "name": "Ismingizni kiriting",
+      "phone": "Telefon raqami noto'g'ri. Masalan: +998 90 123 45 67",
+      "customerType": "Kompaniya turini tanlang"
+    },
+    "honeypot": "Bu maydonni bo'sh qoldiring"
+  },
+  "illustrations": {
+    "intro": "Yuk mashinasi granulani zavodga olib kelmoqda",
+    "quality": "Granula qoplari tekshirilmoqda: tozalik va seriya tasdiqlandi",
+    "production": "Granula eritilib, shaffof plyonka rulonga o'ralmoqda",
+    "cutting": "Plyonka kesilib, paket shakli hosil bo'lmoqda",
+    "logo": "Paketga logo bosilmoqda",
+    "products": "Restoran, ofis va ulgurji xaridorlar uchun paketlar",
+    "eco": "Qayta ishlash aylanasi",
+    "closing": "EcoPack mashinasi tayyor paketlarni mijozga olib ketmoqda"
+  },
+  "scenes": {
+    "truckLabel": "Import granula",
+    "series": "Seriya",
+    "checkClean": "Tozalik ✓",
+    "checkSeries": "Seriya ✓",
+    "restaurant": "Restoran",
+    "office": "Ofis",
+    "wholesale": "Ulgurji"
+  }
+}
