@@ -8,6 +8,7 @@ import { EcoBlock } from '@/components/story/EcoBlock';
 import { ClosingBlock } from '@/components/story/ClosingBlock';
 import { site } from '@/config/site';
 import { ScrollDriver } from '@/components/story/ScrollDriver';
+import { ExperienceLoader } from '@/components/three/ExperienceLoader';
 import { QuoteForm } from '@/components/quote/QuoteForm';
 import styles from '@/components/story/story.module.css';
 
@@ -18,8 +19,9 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   return (
     <>
       <ScrollDriver />
+      <ExperienceLoader />
       <Nav />
-      <main id="top">
+      <main id="top" className={styles.main}>
         <Hero />
         <ChapterText id="quality" minVh={90} />
         <ChapterText id="production" minVh={135} />

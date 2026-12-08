@@ -33,6 +33,10 @@ export async function detectTier(): Promise<void> {
 }
 
 async function detect() {
+  if (process.env.NEXT_PUBLIC_E2E === '1') {
+    const forced = new URLSearchParams(window.location.search).get('tier');
+    if (forced === 'high' || forced === 'low' || forced === 'static') return usePerf.getState().set(forced);
+  }
   const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ?? false;
   const webgl = hasWebGL();
   if (!webgl || reducedMotion) return usePerf.getState().set('static');
