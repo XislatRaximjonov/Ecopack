@@ -1,4 +1,5 @@
 'use client';
+import { useEffect, useRef } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { usePerf } from '@/lib/perf/usePerf';
 import { TIER_SETTINGS } from '@/lib/perf/tier';
@@ -11,10 +12,22 @@ import styles from './Experience.module.css';
 
 export default function Experience() {
   const tier = usePerf((s) => s.tier);
+  const stage = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = stage.current;
+    if (!el) return;
+    // Capture on the wrapper: attached before the canvas exists, so no loss event is missed.
+    const onLost = (e: Event) => {
+      e.preventDefault();
+      usePerf.getState().set('static');
+    };
+    el.addEventListener('webglcontextlost', onLost, true);
+    return () => el.removeEventListener('webglcontextlost', onLost, true);
+  }, [tier]);
   if (tier === 'static') return null;
   const settings = TIER_SETTINGS[tier];
   return (
-    <div className={styles.stage} aria-hidden="true">
+    <div ref={stage} className={styles.stage} aria-hidden="true">
       <Canvas
         key={tier}
         frameloop="demand"
@@ -24,10 +37,6 @@ export default function Experience() {
         gl={{ antialias: tier === 'high', powerPreference: 'high-performance' }}
         onCreated={({ gl }) => {
           gl.setClearColor('#ffffff');
-          gl.domElement.addEventListener('webglcontextlost', (e) => {
-            e.preventDefault();
-            usePerf.getState().set('static');
-          });
         }}
       >
         <hemisphereLight args={['#ffffff', '#cfe6e3', 1.6]} />
