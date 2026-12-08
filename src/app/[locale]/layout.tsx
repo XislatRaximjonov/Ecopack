@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { NextIntlClientProvider, hasLocale } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { routing } from '@/i18n/routing';
+import { SITE_URL } from '@/config/siteUrl';
 import '@/styles/tokens.css';
 
 const manrope = Manrope({
@@ -20,7 +21,17 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'meta' });
-  return { title: t('title'), description: t('description') };
+  const languages = Object.fromEntries(routing.locales.map((l) => [l, `/${l}`]));
+  return {
+    metadataBase: new URL(SITE_URL),
+    title: t('title'),
+    description: t('description'),
+    alternates: {
+      canonical: `/${locale}`,
+      languages: { ...languages, 'x-default': `/${routing.defaultLocale}` },
+    },
+    openGraph: { title: t('title'), description: t('description'), locale, type: 'website', url: `/${locale}` },
+  };
 }
 
 export default async function LocaleLayout({
