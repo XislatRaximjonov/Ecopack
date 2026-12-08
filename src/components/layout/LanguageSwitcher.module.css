@@ -1,0 +1,6 @@
+.group { display: flex; border: 1px solid var(--line-soft); border-radius: 999px; padding: 3px; }
+.item {
+  min-width: 40px; min-height: 38px; display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 999px; font-size: 13px; font-weight: 700; color: var(--muted); text-decoration: none;
+}
+.item[aria-current='true'] { background: var(--panel); color: var(--ink); }

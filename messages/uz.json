@@ -1,0 +1,23 @@
+{
+  "meta": {
+    "title": "EcoPack — toza polietilen paketlar ishlab chiqaruvchi",
+    "description": "EcoPack: sertifikatlangan granuladan aralashmasiz polietilen paketlar. Logotipingiz bilan restoran, ofis va ulgurji xaridorlar uchun. Narx so'rang."
+  },
+  "nav": {
+    "label": "Asosiy menyu",
+    "process": "Jarayon",
+    "products": "Mahsulotlar",
+    "eco": "Ekologiya",
+    "contact": "Aloqa",
+    "quote": "Narx so'rash",
+    "language": "Tilni tanlash",
+    "logoAlt": "EcoPack bosh sahifa"
+  },
+  "hero": {
+    "eyebrow": "Toza xomashyo · Qayta ishlanadigan material",
+    "title": "Granuladan paketgacha — har bir bosqich ko'z oldingizda",
+    "subtitle": "Pastga scroll qiling: granula zavodda paketga aylanadi, unga logongiz bosiladi va sizga yetkazib beriladi.",
+    "cta": "Narx so'rash",
+    "secondary": "Jarayonni ko'rish"
+  }
+}
