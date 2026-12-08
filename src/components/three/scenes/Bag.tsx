@@ -1,28 +1,13 @@
 'use client';
 import { useMemo } from 'react';
 import { useTexture } from '@react-three/drei';
-import { DoubleSide, ExtrudeGeometry, Shape, SRGBColorSpace } from 'three';
+import { DoubleSide, SRGBColorSpace } from 'three';
 import { BAG_ANCHOR } from '../world';
 import { COLORS, type SceneProps } from '../types';
 import { logoIndexAt } from './logoCycle';
+import { BAG_H, bagGeometry } from './bagShape';
 
-const W = 1.1;
-const H = 1.4;
-
-/** T-shirt bag outline: two handles with the U-cut between them. */
-function bagGeometry() {
-  const s = new Shape();
-  s.moveTo(-W, -H);
-  s.lineTo(W, -H);
-  s.lineTo(W, H);
-  s.lineTo(0.55, H);
-  s.lineTo(0.55, 0.8);
-  s.quadraticCurveTo(0, 0.3, -0.55, 0.8);
-  s.lineTo(-0.55, H);
-  s.lineTo(-W, H);
-  s.closePath();
-  return new ExtrudeGeometry(s, { depth: 0.03, bevelEnabled: false });
-}
+const H = BAG_H;
 
 type BagProps = SceneProps & {
   /** Logo image URLs; a customer's upload can be passed the same way later. */

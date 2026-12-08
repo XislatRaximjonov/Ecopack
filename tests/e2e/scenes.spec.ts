@@ -32,3 +32,27 @@ test('logo moment prints a different logo later in the chapter', async ({ page }
   expect(diffRatio(a.buf, b.buf)).toBeGreaterThan(0.01);
   expect(errors).toEqual([]);
 });
+
+test('products, eco and delivery scenes draw something', async ({ page }) => {
+  const errors = await openWith3D(page);
+  const a = await shotAt(page, 0.66);
+  const b = await shotAt(page, 0.78);
+  const c = await shotAt(page, 0.95);
+  for (const s of [a, b, c]) expect(s.darkRatio).toBeGreaterThan(0.01);
+  expect(errors).toEqual([]);
+});
+
+test('quote form stays readable over the 3D at the end', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/uz?tier=high');
+  await page.locator('canvas').waitFor({ timeout: 15000 });
+  const form = page.locator('#quote');
+  await form.scrollIntoViewIfNeeded();
+  await expect(form).toBeInViewport();
+  const alpha = await form.evaluate((el) => {
+    const m = getComputedStyle(el).backgroundColor.match(/rgba?\(([^)]+)\)/);
+    const parts = m ? m[1].split(',').map(Number) : [];
+    return parts.length === 4 ? parts[3] : parts.length === 3 ? 1 : 0;
+  });
+  expect(alpha).toBeGreaterThan(0.85);
+});
