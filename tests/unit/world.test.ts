@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { CAMERA_KEYS, SCENE_X, cameraAt, sceneState } from '@/components/three/world';
+import { CAMERA_KEYS, SCENE_X, cameraAt, distanceScale, sceneState } from '@/components/three/world';
 import { CHAPTERS } from '@/lib/story/chapters';
 
 const center = (id: string) => {
@@ -44,5 +44,19 @@ describe('sceneState', () => {
   it('places scenes left to right in story order', () => {
     const xs = CHAPTERS.map((c) => SCENE_X[c.id]);
     expect([...xs].sort((a, b) => a - b)).toEqual(xs);
+  });
+});
+
+describe('distanceScale', () => {
+  it('leaves wide screens alone', () => {
+    expect(distanceScale(1.6)).toBe(1);
+    expect(distanceScale(2.2)).toBe(1);
+  });
+  it('pulls the camera back on narrow screens so the scene width still fits', () => {
+    for (const a of [0.45, 0.6, 0.75, 1, 1.3]) {
+      // visible width ∝ distance × aspect; keep at least 80% of the desktop framing
+      expect(distanceScale(a) * a).toBeGreaterThanOrEqual(0.8 * 1.6 - 1e-9);
+      expect(distanceScale(a)).toBeLessThanOrEqual(3);
+    }
   });
 });

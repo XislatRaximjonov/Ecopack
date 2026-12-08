@@ -3,7 +3,7 @@ import { useEffect, useRef } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { usePerf } from '@/lib/perf/usePerf';
 import { TIER_SETTINGS } from '@/lib/perf/tier';
-import { CameraRig } from './CameraRig';
+import { CameraRig, ScaledFog } from './CameraRig';
 import { FpsWatch } from './FpsWatch';
 import { Ground } from './Ground';
 import { Scenes } from './Scenes';
@@ -40,7 +40,7 @@ export default function Experience() {
           gl.setClearColor('#ffffff');
         }}
       >
-        <fog attach="fog" args={['#ffffff', 26, 60]} />
+        <ScaledFog />
         <hemisphereLight args={['#ffffff', '#d7ecea', 2.2]} />
         <directionalLight
           position={[20, 18, 12]}

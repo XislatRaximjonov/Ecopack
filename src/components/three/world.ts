@@ -69,3 +69,15 @@ export function sceneState(p: number): Record<ChapterId, { local: number; active
     CHAPTERS.map((c, i) => [c.id, { local: localProgress(p, c.id), active: Math.abs(i - current) <= 1 }]),
   ) as Record<ChapterId, { local: number; active: boolean }>;
 }
+
+/** Aspect ratio the camera keys were framed for. */
+export const DESIGN_ASPECT = 1.6;
+
+/**
+ * How far to pull the camera back along its view line on narrow (portrait) screens so
+ * that at least 80% of the desktop framing width stays visible. Capped at 3×.
+ */
+export function distanceScale(aspect: number): number {
+  if (!(aspect > 0) || aspect >= DESIGN_ASPECT) return 1;
+  return Math.min(3, Math.max(1, (0.8 * DESIGN_ASPECT) / aspect));
+}
