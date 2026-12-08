@@ -7,6 +7,7 @@ import { ProductCards } from '@/components/story/ProductCards';
 import { EcoBlock } from '@/components/story/EcoBlock';
 import { ClosingBlock } from '@/components/story/ClosingBlock';
 import { site } from '@/config/site';
+import { ScrollDriver } from '@/components/story/ScrollDriver';
 import { QuoteForm } from '@/components/quote/QuoteForm';
 import styles from '@/components/story/story.module.css';
 
@@ -16,6 +17,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
   return (
     <>
+      <ScrollDriver />
       <Nav />
       <main id="top">
         <Hero />
