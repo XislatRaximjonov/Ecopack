@@ -23,17 +23,17 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <Nav />
       <main id="top" className={styles.main}>
         <Hero />
-        <ChapterText id="quality" minVh={90} />
-        <ChapterText id="production" minVh={135} />
-        <ChapterText id="cutting" minVh={90} />
-        <ChapterText id="logo" minVh={135} />
-        <ChapterText id="products" minVh={108} wide>
+        <ChapterText id="quality" minVh={160} />
+        <ChapterText id="production" minVh={240} />
+        <ChapterText id="cutting" minVh={160} />
+        <ChapterText id="logo" minVh={240} />
+        <ChapterText id="products" minVh={190} wide>
           <ProductCards products={site.products} />
         </ChapterText>
-        <ChapterText id="eco" minVh={117}>
+        <ChapterText id="eco" minVh={210}>
           <EcoBlock />
         </ChapterText>
-        <section id="closing" data-chapter="closing" className={styles.chapter} style={{ minHeight: '135vh' }} aria-labelledby="closing-title">
+        <section id="closing" data-chapter="closing" className={styles.chapter} style={{ minHeight: '150vh' }} aria-labelledby="closing-title">
           <div className="wrap">
             <ClosingBlock stats={site.stats} phone={site.phone} address={site.address} telegram={site.telegram} form={<QuoteForm phone={site.phone} />} />
           </div>

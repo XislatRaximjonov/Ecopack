@@ -17,8 +17,8 @@ import { Delivery } from './scenes/Delivery';
 for (const url of site.logoSamples) useTexture.preload(url);
 
 export function Scenes({ detail }: { detail: Detail }) {
-  const progress = useStory((s) => s.progress);
-  const s = sceneState(progress);
+  const view = useStory((s) => s.view);
+  const s = sceneState(view);
   return (
     <>
       <Intro {...s.intro} detail={detail} />

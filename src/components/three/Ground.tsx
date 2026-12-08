@@ -6,7 +6,7 @@ export function Ground({ shadows }: { shadows: boolean }) {
   return (
     <group>
       <mesh rotation-x={-Math.PI / 2} position={[mid, 0, 0]} receiveShadow={shadows}>
-        <planeGeometry args={[260, 80]} />
+        <planeGeometry args={[300, 240]} />
         <meshStandardMaterial color={COLORS.ground} />
       </mesh>
       {/* outdoor road: intro and delivery */}

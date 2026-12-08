@@ -17,12 +17,12 @@ export function Hero() {
             <a href="#quality" className={`btn ${styles.btnGhost}`}>{t('secondary')} ↓</a>
           </div>
         </div>
-        <div className={styles.heroArt}>
-          <StaticIllustration chapter="intro" />
-        </div>
         <p className={styles.heroCaption}>
           <strong>{c('label')}:</strong> {c('title')}
         </p>
+        <div className={styles.heroArt}>
+          <StaticIllustration chapter="intro" />
+        </div>
       </div>
     </section>
   );

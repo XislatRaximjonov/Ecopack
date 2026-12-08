@@ -17,7 +17,7 @@ export function ChapterText({ id, minVh, children, wide }: Props) {
   );
   return (
     <section id={id} data-chapter={id} className={styles.chapter} style={{ minHeight: `${minVh}vh` }} aria-labelledby={`${id}-title`}>
-      <div className="wrap">
+      <div className={wide ? 'wrap' : `wrap ${styles.sticky}`}>
         {wide ? (
           <div className={styles.stack}>
             <div className={styles.card}>{text}</div>
