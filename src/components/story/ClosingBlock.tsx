@@ -1,5 +1,6 @@
 import { useTranslations } from 'next-intl';
 import type { SiteConfig } from '@/config/site';
+import { StaticIllustration } from '@/components/static/StaticStory';
 import styles from './story.module.css';
 
 type Props = {
@@ -21,6 +22,7 @@ export function ClosingBlock({ stats, phone, address, telegram, form }: Props) {
           <span className={styles.label}>{c('label')}</span>
           <h2 id="closing-title" className={styles.title}>{c('title')}</h2>
           <p className={styles.body}>{c('body')}</p>
+          <StaticIllustration chapter="closing" />
         </div>
         {stats.length > 0 && (
           <div className={styles.card} style={{ maxWidth: 'none' }}>

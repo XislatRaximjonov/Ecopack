@@ -131,5 +131,15 @@
       "customerType": "Kompaniya turini tanlang"
     },
     "honeypot": "Bu maydonni bo'sh qoldiring"
+  },
+  "illustrations": {
+    "intro": "Yuk mashinasi granulani zavodga olib kelmoqda",
+    "quality": "Granula qoplari tekshirilmoqda: tozalik va seriya tasdiqlandi",
+    "production": "Granula eritilib, shaffof plyonka rulonga o'ralmoqda",
+    "cutting": "Plyonka kesilib, paket shakli hosil bo'lmoqda",
+    "logo": "Paketga logo bosilmoqda",
+    "products": "Restoran, ofis va ulgurji xaridorlar uchun paketlar",
+    "eco": "Qayta ishlash aylanasi",
+    "closing": "EcoPack mashinasi tayyor paketlarni mijozga olib ketmoqda"
   }
 }

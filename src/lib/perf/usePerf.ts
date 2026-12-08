@@ -24,8 +24,16 @@ function hasWebGL(): boolean {
 
 let started = false;
 
+export async function detectTier(): Promise<void> {
+  try {
+    await detect();
+  } catch {
+    usePerf.getState().set('static');
+  }
+}
+
 async function detect() {
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ?? false;
   const webgl = hasWebGL();
   if (!webgl || reducedMotion) return usePerf.getState().set('static');
   let gpuTier: 0 | 1 | 2 | 3 = 2;
@@ -46,7 +54,7 @@ export function useTier(): Tier {
   useEffect(() => {
     if (started) return;
     started = true;
-    void detect();
+    void detectTier();
   }, []);
   return tier;
 }
