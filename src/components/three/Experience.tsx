@@ -31,6 +31,7 @@ export default function Experience() {
       <Canvas
         key={tier}
         frameloop="demand"
+        flat
         dpr={settings.dpr}
         shadows={settings.shadows}
         camera={{ fov: 38, near: 0.1, far: 200, position: CAMERA_KEYS.intro.pos }}
@@ -39,10 +40,11 @@ export default function Experience() {
           gl.setClearColor('#ffffff');
         }}
       >
-        <hemisphereLight args={['#ffffff', '#cfe6e3', 1.6]} />
+        <fog attach="fog" args={['#ffffff', 26, 60]} />
+        <hemisphereLight args={['#ffffff', '#d7ecea', 2.2]} />
         <directionalLight
           position={[20, 18, 12]}
-          intensity={1.6}
+          intensity={1.1}
           castShadow={settings.shadows}
           shadow-mapSize={[1024, 1024]}
           shadow-camera-left={-30}

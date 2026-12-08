@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 declare global {
-  interface Window { __story?: { getState(): { progress: number } } }
+  interface Window { __story?: { getState(): { progress: number; setProgress(p: number): void } } }
 }
 
 test('progress follows scroll and jumps to the end via #quote', async ({ page }) => {

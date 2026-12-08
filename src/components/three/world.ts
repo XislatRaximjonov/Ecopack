@@ -23,8 +23,8 @@ const key = (x: number, pos: Vec3, look: Vec3) => ({
 });
 
 export const CAMERA_KEYS: Record<ChapterId, { pos: Vec3; look: Vec3 }> = {
-  intro: key(SCENE_X.intro, [0, 5, 16], [0, 0.6, 0]),
-  quality: key(SCENE_X.quality, [1.5, 3.2, 9], [0, 1, 0]),
+  intro: key(SCENE_X.intro, [1.5, 5, 16], [1.5, 0.6, 0]),
+  quality: key(SCENE_X.quality, [0, 3.8, 11.5], [0, 1.5, 0]),
   production: key(SCENE_X.production, [0, 4, 11], [0, 1.4, 0]),
   cutting: key(SCENE_X.cutting, [-1, 3.5, 10], [-1, 1.4, 0]),
   logo: key(SCENE_X.logo, [-6, 2.2, 6.5], [-6, 1.8, 0]),

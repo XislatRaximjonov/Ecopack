@@ -8,7 +8,7 @@ export const COLORS = {
   panel: '#DFF1F0',
   line: '#8CCFC9',
   road: '#C9E6E3',
-  ground: '#F3F9F9',
+  ground: '#FFFFFF',
   white: '#FFFFFF',
   film: '#BFE3E0',
 } as const;

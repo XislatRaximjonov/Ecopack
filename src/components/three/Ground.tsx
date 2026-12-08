@@ -10,9 +10,12 @@ export function Ground({ shadows }: { shadows: boolean }) {
         <meshStandardMaterial color={COLORS.ground} />
       </mesh>
       {/* outdoor road: intro and delivery */}
-      {[SCENE_X.intro, SCENE_X.closing].map((x) => (
+      {[
+        [SCENE_X.intro - 9, 26],
+        [SCENE_X.closing + 9, 30],
+      ].map(([x, w]) => (
         <mesh key={x} rotation-x={-Math.PI / 2} position={[x, 0.01, 1.6]} receiveShadow={shadows}>
-          <planeGeometry args={[40, 3.2]} />
+          <planeGeometry args={[w, 3.2]} />
           <meshStandardMaterial color={COLORS.road} />
         </mesh>
       ))}

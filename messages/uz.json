@@ -141,5 +141,14 @@
     "products": "Restoran, ofis va ulgurji xaridorlar uchun paketlar",
     "eco": "Qayta ishlash aylanasi",
     "closing": "EcoPack mashinasi tayyor paketlarni mijozga olib ketmoqda"
+  },
+  "scenes": {
+    "truckLabel": "Import granula",
+    "series": "Seriya",
+    "checkClean": "Tozalik ✓",
+    "checkSeries": "Seriya ✓",
+    "restaurant": "Restoran",
+    "office": "Ofis",
+    "wholesale": "Ulgurji"
   }
 }
